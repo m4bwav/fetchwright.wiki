@@ -51,15 +51,15 @@ python scripts/budget.py
 ```text
 longest skill description, characters (always loaded; cut at 1,536)       873  green<=1000  yellow<=1300  green  fetchwright-setup
 both skill descriptions, characters                                      1734  green<=1800  yellow<=2400  green  
-largest SKILL.md, tokens (loaded on every use)                           1519  green<=2500  yellow<=3500  green  fetchwright
+largest SKILL.md, tokens (loaded on every use)                           1590  green<=2500  yellow<=3500  green  fetchwright
 largest reference file, tokens (loaded on demand)                        1292  green<=2000  yellow<=3000  green  fetchwright-setup/gemini-api.md
-fetchwright.py, lines                                                     497  green<=600   yellow<=900   green  
-installed skills folder, KB                                                88  green<=150   yellow<=400   green  
-tracked repository, KB                                                    489  green<=1024  yellow<=3072  green  
+fetchwright.py, lines                                                     510  green<=600   yellow<=900   green  
+installed skills folder, KB                                                92  green<=150   yellow<=400   green  
+tracked repository, KB                                                    523  green<=1024  yellow<=3072  green  
 budget: GREEN
 ```
 
-That is 0.1.0. CI fails at red. The skill descriptions are loaded in every session of every user who installs the plugin, which is why they have the tightest limits.
+That is 0.2.0. CI fails at red. The skill descriptions are loaded in every session of every user who installs the plugin, which is why they have the tightest limits.
 
 ## CI
 

@@ -1,6 +1,6 @@
 fetchwright reads public web pages that refuse scripts, through Gemini's URL context tool. A Reddit thread, for one, answers a plain HTTP client with a block page. fetchwright hands the URL to Gemini, which reads the page from Google's own index or with a live fetch and gives it back as JSON. A small command-line tool then checks that Google retrieved the page, drops what a note should not keep, and prints the result.
 
-It is an agent plugin (Claude Code, and any agent that reads Agent Skills) with two skills and one standard-library Python script. Version 0.1.0, released 2026-10-15.
+It is an agent plugin (Claude Code, and any agent that reads Agent Skills) with two skills and one standard-library Python script. Version 0.2.0, released 2026-10-16.
 
 It is not a crawler or a search tool. It reads one URL at a time, never searches, and never uses Google Search. It cannot read pages behind a login or a paywall, YouTube, Google Docs, or private and local addresses.
 

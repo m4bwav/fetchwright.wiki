@@ -64,7 +64,7 @@ Exit 1 (not read) and 5 (every model down) still print a record, with `read_ok` 
 python fetchwright.py read https://www.reddit.com/r/examplesub/comments/1abc234/ https://example.org/article --gap 6
 ```
 
-Each URL gets its own request, `--gap` seconds apart (5 by default), and its own record: in text, one after the other; with `--json`, a list. The first 429 stops the run and prints the records read so far.
+Each URL gets its own request, `--gap` seconds apart (5 by default), and its own record: in text, one after the other; with `--json`, a list. A 429 on one model's quota moves to the next model; any other 429, or every model's quota spent, stops the run and prints the records read so far.
 
 ## Spend fewer tokens on long threads
 

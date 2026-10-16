@@ -73,7 +73,7 @@ Deleted posts and comments came back as placeholders or empty in every test, nev
 
 ## Models and fallback
 
-The default list is `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. The next model is tried when one answers 5xx, 404 (model gone or closed to new keys), a 400 that is not about the key, or drops the connection. A 429, 401, 402, 403 or "API key not valid" stops the whole run.
+The default list is `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. The next model is tried when one answers 5xx, 404 (model gone or closed to new keys), a 400 that is not about the key, or drops the connection. A 429 that names one model's own quota moves to the next model, and the spent model is skipped for the rest of the run (since 0.2.0). Any other 429, a quota 429 when every model is spent, or a 401, 402, 403 or "API key not valid" stops the whole run.
 
 ```sh
 python fetchwright.py read https://www.reddit.com/r/examplesub/comments/1abc234/ --json --max-chars 900

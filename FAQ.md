@@ -24,7 +24,7 @@ Probably not. On 2026-10-15 it answered `check` but returned 503 or dropped the 
 
 ## How many reads can I do a day?
 
-Google does not publish fixed free-tier numbers on its rate-limits page; AI Studio shows your project's limits after you sign in. About 25 reads over two sessions on 2026-10-15 drew no 429. Limits are per project, and daily quotas reset at midnight Pacific time.
+Google does not publish fixed free-tier numbers on its rate-limits page; AI Studio shows your project's limits after you sign in. On 2026-10-15 a 429 said the free tier allows `gemini-3.8-flash` 20 requests a day; `gemini-3.5-flash-lite`'s limit is unverified (about 20 reads in one session drew no 429). Since 0.2.0, fetchwright moves to the next model when one model's daily quota runs out. Limits are per project, and daily quotas reset at midnight Pacific time.
 
 ## Is it legal?
 

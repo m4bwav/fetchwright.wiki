@@ -169,7 +169,7 @@ with no key set:
 No Gemini API key: set GEMINI_API_KEY (the fetchwright-setup skill walks through it).
 ```
 
-On a 429 (rate or daily quota), the run stops at once, even with more URLs to go, and prints the records it already has:
+On a 429 that names one model's own quota (Google's message says "per day" or "for model"), fetchwright moves to the next model and skips the spent one for the rest of the run (since 0.2.0). Any other 429, or a quota 429 when every model's quota is spent, stops the run at once, even with more URLs to go, and prints the records it already has:
 
 <!-- outputs: check -->
 ```text
@@ -193,7 +193,7 @@ not an http(s) URL: file:///etc/hosts
 | 0 | every URL was read |
 | 1 | at least one page was not read (the record says why) |
 | 2 | bad arguments, or a URL that is not http or https |
-| 3 | rate limited (HTTP 429): the run stopped |
+| 3 | rate limited (HTTP 429), or every model's daily quota spent: the run stopped |
 | 4 | no key, the key was refused (400 "API key not valid", 401, 403), or payment needed (402) |
 | 5 | every model was unavailable (5xx, 404 or a dropped connection) |
 
