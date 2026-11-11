@@ -1,5 +1,3 @@
-# Works with
-
 fetchwright works on its own. These are the plugins it hands work to or takes work from, and why each pair is worth installing together.
 
 ## everscout
