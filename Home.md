@@ -41,3 +41,7 @@ The thread and its text are sample content. Every output in this wiki comes from
 - [FAQ](FAQ): questions you are likely to have.
 - [Versions and upgrading](Versions-and-Upgrading): the releases.
 - [Development](Development): tests, the size budget, how to change the CLI.
+
+## Works with
+
+How fetchwright fits with other plugins, and why each pair is worth installing together: [Works with](Works-with).
