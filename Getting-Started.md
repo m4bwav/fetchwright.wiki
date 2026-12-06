@@ -1,3 +1,11 @@
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.10 or later. Skip if `python --version` prints 3.10 or later; otherwise see [Install Python](Install-Python).
+2. A Gemini API key, as in [Get a key](#get-a-key) below.
+3. The plugin, as in [Install the plugin](#install-the-plugin) below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## What runs where
 
 - The CLI, `skills/fetchwright/scripts/fetchwright.py`, needs Python 3.10 or newer and nothing else. CI runs it on Windows, macOS and Linux with Python 3.10 and 3.14.

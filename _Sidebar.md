@@ -3,6 +3,8 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
 - [How pages are read](How-Pages-Are-Read)
 - [Terms and privacy](Terms-and-Privacy)
