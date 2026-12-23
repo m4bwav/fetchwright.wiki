@@ -6,6 +6,8 @@ Using it
 - [Install Python](Install-Python)
 - [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
+- [Page data](Page-Data)
+- [YouTube videos](YouTube-Videos)
 - [How pages are read](How-Pages-Are-Read)
 - [Terms and privacy](Terms-and-Privacy)
 - [Recipes](Recipes)

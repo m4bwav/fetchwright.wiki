@@ -63,7 +63,7 @@ python fetchwright.py check --no-call
 sends nothing and prints:
 
 ```text
-fetchwright 0.1.0
+fetchwright 0.4.1
 key: found in environment variable GEMINI_API_KEY
 ```
 
@@ -76,7 +76,7 @@ python fetchwright.py check
 sends one tiny request per model, without the URL tool:
 
 ```text
-fetchwright 0.1.0
+fetchwright 0.4.1
 key: found in environment variable GEMINI_API_KEY
   gemini-3.8-flash: answers (HTTP 200, 0.1 s)
   gemini-3.5-flash-lite: answers (HTTP 200, 0.1 s)

@@ -44,7 +44,7 @@ python fetchwright.py read https://example.org/article --verbatim --json
 <!-- outputs: skip (long JSON; the record's style and models_tried fields are in the verification output's read-verbatim section) -->
 ```text
 {
- "fetchwright": "0.1.0",
+ "fetchwright": "0.4.1",
  "url": "https://example.org/article",
  "mode": "page",
  "style": "digest",
@@ -84,7 +84,7 @@ with the first model overloaded, begins:
 <!-- outputs: check -->
 ```text
 {
- "fetchwright": "0.1.0",
+ "fetchwright": "0.4.1",
  "url": "https://www.reddit.com/r/examplesub/comments/1abc234/",
  "mode": "thread",
  "style": "verbatim",
@@ -110,7 +110,7 @@ python fetchwright.py read https://www.reddit.com/r/examplesub/comments/1abc234/
 <!-- outputs: check -->
 ```text
 {
- "fetchwright": "0.1.0",
+ "fetchwright": "0.4.1",
  "url": "https://www.reddit.com/r/examplesub/comments/1abc234/",
  "mode": "thread",
  "style": "verbatim",

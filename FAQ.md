@@ -34,9 +34,17 @@ Nobody has tested it. [Terms and privacy](Terms-and-Privacy) says what Google's 
 
 No, on purpose. Google's terms forbid passing grounded Search results to another model and using the search to find pages to crawl. The code refuses that tool.
 
-## Why is my JSON cut off?
+## Why does my JSON say `"truncated": true`?
 
-Stdout is cut at 25,000 characters by default, and that includes `--json`. Use `--out FILE` or `--max-chars 0`. See [Commands](Commands#read).
+Stdout keeps to 25,000 characters by default. Since 0.2.2 a long record is shortened inside its text fields, so it still parses; `chars_before_truncation` gives the full length. Use `--out FILE` or `--max-chars 0` for all of it. See [Commands](Commands#read).
+
+## The page came back, but the price or the barcode is missing. Why?
+
+Text fetchers drop the JSON that a page carries in its HTML. `pagedata.py` reads it, without a key: [Page data](Page-Data).
+
+## Can it read YouTube?
+
+Not with `fetchwright.py`. `yt.py` gives a video's transcript with a link to the second for every paragraph: [YouTube videos](YouTube-Videos).
 
 ## Does it need the agent skills?
 

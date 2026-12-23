@@ -1,4 +1,6 @@
-Two commands, `check` and `read`. Outputs below come from fetchwright 0.1.0 run against a stand-in for Google's API, with sample content (see [Home](Home)).
+This page is about `fetchwright.py`: two commands, `check` and `read`. The other two scripts have pages of their own: [Page data](Page-Data) (`pagedata.py`, the JSON inside a page) and [YouTube videos](YouTube-Videos) (`yt.py`).
+
+The outputs come from fetchwright 0.4.1 run against a stand-in for Google's API, with sample content (see [Home](Home)).
 
 ## Usage
 
@@ -28,7 +30,7 @@ python fetchwright.py --version
 ```
 
 ```text
-fetchwright 0.1.0
+fetchwright 0.4.1
 ```
 
 ## check
@@ -48,8 +50,8 @@ options:
                      gemini-3.8-flash,gemini-3.5-flash-lite or
                      FETCHWRIGHT_MODELS)
   --no-call          only look for the key; send nothing
-  --timeout TIMEOUT
-  --json
+  --timeout TIMEOUT  seconds per request (default 90)
+  --json             print the report as JSON
 ```
 
 - Without `--no-call` it sends one request per model ("Reply with the word OK.", no URL tool) and reports which answer. It stops early on a refused key or a 429.
@@ -64,7 +66,7 @@ python fetchwright.py check --no-call
 
 <!-- outputs: check -->
 ```text
-fetchwright 0.1.0
+fetchwright 0.4.1
 key: not set (GEMINI_API_KEY)
 ```
 
@@ -85,7 +87,7 @@ usage: fetchwright read [-h] [--thread | --page] [--verbatim | --digest]
                         URL [URL ...]
 
 positional arguments:
-  URL
+  URL                   a public page or thread; one request each
 
 options:
   -h, --help            show this help message and exit
@@ -102,7 +104,7 @@ options:
                         404 or a dropped connection
   --timeout TIMEOUT     seconds per request (default 120)
   --gap GAP             seconds between URLs (default 5)
-  --json
+  --json                print one JSON record per URL
   --out OUT             write the output to this file instead of stdout
   --max-chars MAX_CHARS
                         cut stdout here (0 for no limit)
@@ -120,10 +122,10 @@ options:
 | `--gap S` | Seconds between URLs, default 5. One request per URL. |
 | `--json` | One JSON record per URL (a list when there are several). The fields are on [How pages are read](How-Pages-Are-Read#the-json-record). |
 | `--out FILE` | Write everything to FILE (UTF-8, LF) and print one line saying so. Not cut. |
-| `--max-chars N` | Cut what goes to stdout at N characters, default 25,000; 0 for no limit. |
+| `--max-chars N` | Keep what goes to stdout to N characters, default 25,000; 0 for no limit. |
 | `--save-raw DIR` | Keep each raw API response as JSON in DIR. They hold page text: keep them out of repositories. |
 
-The 25,000-character cut applies to `--json` on stdout too, so a long thread printed as JSON can end mid-record and fail to parse. For JSON a program reads, use `--out FILE` or `--max-chars 0`:
+JSON on stdout keeps to the same limit and still parses: the page's text is shortened inside the record until it fits, and the record says so. Use `--out FILE` or `--max-chars 0` for all of it.
 
 ```sh
 python fetchwright.py read https://www.reddit.com/r/examplesub/comments/1abc234/ --json --max-chars 900
@@ -133,7 +135,30 @@ ends with:
 
 <!-- outputs: check -->
 ```text
-[cut at 900 characters of 1357; use --max-chars 0 or --json --out FILE]
+ "body": "",
+ "body_removed": false,
+ "comments": [
+  {
+   "text": "",
+   "author_is_op": false
+  },
+  {
+   "text": "",
+   "author_is_op": true
+  },
+  {
+   "text": "",
+   "author_is_op": false
+  }
+ ],
+ "dropped": {
+  "placeholder": 1,
+  "lone_token": 1,
+  "empty": 0
+ },
+ "truncated": true,
+ "chars_before_truncation": 186
+}
 ```
 
 ### A page that was not read

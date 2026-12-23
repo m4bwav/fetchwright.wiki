@@ -1,1 +1,1 @@
-This wiki describes fetchwright 0.2.0 and was last updated on 2026-10-16. fetchwright is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/fetchwright/issues). Releases: [GitHub releases](https://github.com/m4bwav/fetchwright/releases).
+This wiki describes fetchwright 0.4.1 and was last updated on 2026-12-23. fetchwright is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/fetchwright/issues). Releases: [GitHub releases](https://github.com/m4bwav/fetchwright/releases).
